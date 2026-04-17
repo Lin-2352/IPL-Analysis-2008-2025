@@ -315,14 +315,15 @@ dynamic fields for each team:
 
 \begin{itemize}[label=\textcolor{sectionblue}{$\blacktriangleright$},
   leftmargin=2.2em, itemsep=5pt, topsep=3pt]
-  \item \textbf{Microsoft Power BI Desktop} --- Primary dashboard development tool
-  \item \textbf{Power Query (M Language)} --- Data ingestion, cleaning, and
-        transformation
-  \item \textbf{DAX (Data Analysis Expressions)} --- KPI calculations, dynamic
-        measures, and conditional logic
-  \item \textbf{Microsoft Excel / CSV} --- Source data format for IPL datasets
-  \item \textbf{URL-based Image Rendering} --- Player and team images loaded
-        dynamically via image URL columns in Power BI
+  \item \textbf{Power BI} (Data Modeling, DAX, Dashboarding) ---
+        Primary tool for building the interactive dashboard, KPI cards,
+        and dynamic season-based visuals
+  \item \textbf{Python / Pandas} (Data Processing) ---
+        Used for data cleaning, transformation, and pre-processing of
+        IPL datasets before loading into Power BI
+  \item \textbf{Jupyter Notebook} (EDA) ---
+        Exploratory Data Analysis to understand data distributions,
+        identify trends, and validate data quality
 \end{itemize}
 
 \secdivider
@@ -376,13 +377,13 @@ and the Points Table rendered for a selected IPL season.
 \begin{center}
   \includegraphics[width=\linewidth, keepaspectratio]{screenshot_1.png}
 \end{center}
-{\small\textit{\textcolor{gray}{Figure 1: IPL Analysis Dashboard — Points Table \& Season 2025 Stats}}}
+{\small\textit{\textcolor{gray}{Figure 1: IPL Analysis Dashboard --- Season 2025 (Champions: Royal Challengers Bangalore)}}}
 
 \vspace{0.8em}
 
 \begin{center}
   \includegraphics[width=\linewidth, keepaspectratio]{screenshot_2.png}
 \end{center}
-{\small\textit{\textcolor{gray}{Figure 2: IPL Analysis Dashboard --- Points Table \& Season 2024 Stats}}}
+{\small\textit{\textcolor{gray}{Figure 2: IPL Analysis Dashboard --- Season 2024 (Champions: Kolkata Knight Riders)}}}
 
 \end{document}
