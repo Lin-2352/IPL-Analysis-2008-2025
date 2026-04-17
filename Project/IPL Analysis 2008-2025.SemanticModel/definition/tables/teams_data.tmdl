@@ -1,0 +1,49 @@
+table teams_data
+	lineageTag: d58af0f2-3dc5-4559-b156-5b5ee0453823
+
+	column team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cdb6b85a-35c3-4537-8685-eacf045d3349
+		summarizeBy: none
+		sourceColumn: team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_name
+		dataType: string
+		lineageTag: a8bfae35-4a12-4fe4-9b02-3ba3eb2baf5c
+		summarizeBy: none
+		sourceColumn: team_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_name_short
+		dataType: string
+		lineageTag: a0e0a99f-9418-401e-a60f-21d17bfe2c02
+		summarizeBy: none
+		sourceColumn: team_name_short
+
+		annotation SummarizationSetBy = Automatic
+
+	column image_url
+		dataType: string
+		lineageTag: 6b842937-7a35-485b-9099-7bdd8389d59d
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: image_url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition teams_data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Harsh Raj\Desktop\power bi project\Project\IPL Analysis 2008 - 2025 Data\IPL Data\teams_data.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"team_id", Int64.Type}, {"team_name", type text}, {"team_name_short", type text}, {"image_url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

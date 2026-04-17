@@ -1,0 +1,10 @@
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+
+# Ignore IDE files
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db

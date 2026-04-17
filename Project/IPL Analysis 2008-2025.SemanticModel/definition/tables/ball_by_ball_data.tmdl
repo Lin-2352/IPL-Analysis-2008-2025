@@ -1,0 +1,275 @@
+table ball_by_ball_data
+	lineageTag: 56768ed6-f15e-44ba-9e29-da4a6ddbaf2b
+
+	column season_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ce060c3-1589-4c89-88d4-075d03adf537
+		summarizeBy: sum
+		sourceColumn: season_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9208c2ae-379f-4ef5-a474-93476d9ddeca
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column batter
+		dataType: string
+		lineageTag: 1909caf4-4cc1-4aa0-9025-da67b4f51f4f
+		summarizeBy: none
+		sourceColumn: batter
+
+		annotation SummarizationSetBy = Automatic
+
+	column bowler
+		dataType: string
+		lineageTag: f829b44c-4214-41a8-bc28-2f43b95f1b14
+		summarizeBy: none
+		sourceColumn: bowler
+
+		annotation SummarizationSetBy = Automatic
+
+	column non_striker
+		dataType: string
+		lineageTag: 7d773c09-9647-4e96-8bbe-d41948262dff
+		summarizeBy: none
+		sourceColumn: non_striker
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_batting
+		dataType: string
+		lineageTag: 797a0806-6afd-4cca-bcf4-d41c845a4772
+		summarizeBy: none
+		sourceColumn: team_batting
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_bowling
+		dataType: string
+		lineageTag: f447ac27-e931-44d2-a8b7-53e620ceff4d
+		summarizeBy: none
+		sourceColumn: team_bowling
+
+		annotation SummarizationSetBy = Automatic
+
+	column over_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 31044424-15c7-4ac3-be0d-b2d543649737
+		summarizeBy: sum
+		sourceColumn: over_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column ball_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e6423e2-0b8d-42ba-a088-431748f76af3
+		summarizeBy: sum
+		sourceColumn: ball_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column batter_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: f14768ff-37eb-4816-985f-c5213d407a48
+		summarizeBy: sum
+		sourceColumn: batter_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column extras
+		dataType: int64
+		formatString: 0
+		lineageTag: ae36df26-d6da-4cd4-9032-22a5164941a9
+		summarizeBy: sum
+		sourceColumn: extras
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: 00d95b24-5e38-4b53-aacc-fa926982be81
+		summarizeBy: sum
+		sourceColumn: total_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column batsman_type
+		dataType: string
+		lineageTag: ee09f434-4300-4943-8621-a742901c8360
+		summarizeBy: none
+		sourceColumn: batsman_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column bowler_type
+		dataType: string
+		lineageTag: f6029aa6-b5a0-470d-baea-23c8467e762a
+		summarizeBy: none
+		sourceColumn: bowler_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_out
+		dataType: string
+		lineageTag: e0976ed7-a36b-4a9c-90b4-ca46bffe2da9
+		summarizeBy: none
+		sourceColumn: player_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column fielders_involved
+		dataType: string
+		lineageTag: 0e2e521c-e66a-4fc6-be0a-e3a3edb63998
+		summarizeBy: none
+		sourceColumn: fielders_involved
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_wicket
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 88a7fcf9-8285-453a-bf52-d4c0a6cc7a42
+		summarizeBy: none
+		sourceColumn: is_wicket
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_wide_ball
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d8d37a77-b147-44d9-a29a-3af089137819
+		summarizeBy: none
+		sourceColumn: is_wide_ball
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_no_ball
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 73725826-4214-4ec4-8df0-7bfbe645be54
+		summarizeBy: none
+		sourceColumn: is_no_ball
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_leg_bye
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7afdcfbe-7697-4dfb-a9f6-760a5e3f9b87
+		summarizeBy: none
+		sourceColumn: is_leg_bye
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_bye
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cb0adfd7-8b87-42f3-95d0-2c8201512730
+		summarizeBy: none
+		sourceColumn: is_bye
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_penalty
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6a50714c-1b58-4013-8a3f-11ac3cc6f59a
+		summarizeBy: none
+		sourceColumn: is_penalty
+
+		annotation SummarizationSetBy = Automatic
+
+	column wide_ball_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: cd1f84e6-a5c1-4afe-a5c1-35a508893a0b
+		summarizeBy: sum
+		sourceColumn: wide_ball_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_ball_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: f35e5586-d616-436a-9ddf-9d7126863b7f
+		summarizeBy: sum
+		sourceColumn: no_ball_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column leg_bye_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: d7e52f4a-718b-4223-81b8-b83df124006f
+		summarizeBy: sum
+		sourceColumn: leg_bye_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column bye_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: e7523cb5-77d1-403e-a729-c3f47bacbbce
+		summarizeBy: sum
+		sourceColumn: bye_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column penalty_runs
+		dataType: int64
+		formatString: 0
+		lineageTag: 817f0d82-51ae-477a-8358-67c13c2fefaa
+		summarizeBy: sum
+		sourceColumn: penalty_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column wicket_kind
+		dataType: string
+		lineageTag: 0d71d551-2604-4aff-b2f3-3b549d994fdf
+		summarizeBy: none
+		sourceColumn: wicket_kind
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_super_over
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4095d25-6946-4bb1-a4f3-ca1003b49967
+		summarizeBy: none
+		sourceColumn: is_super_over
+
+		annotation SummarizationSetBy = Automatic
+
+	column innings
+		dataType: int64
+		formatString: 0
+		lineageTag: 289d798b-27be-4130-a984-2f4a05d7d14a
+		summarizeBy: sum
+		sourceColumn: innings
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ball_by_ball_data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Harsh Raj\Desktop\power bi project\Project\IPL Analysis 2008 - 2025 Data\IPL Data\ball_by_ball_data.csv"),[Delimiter=",", Columns=30, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"season_id", Int64.Type}, {"match_id", Int64.Type}, {"batter", type text}, {"bowler", type text}, {"non_striker", type text}, {"team_batting", type text}, {"team_bowling", type text}, {"over_number", Int64.Type}, {"ball_number", Int64.Type}, {"batter_runs", Int64.Type}, {"extras", Int64.Type}, {"total_runs", Int64.Type}, {"batsman_type", type text}, {"bowler_type", type text}, {"player_out", type text}, {"fielders_involved", type text}, {"is_wicket", type logical}, {"is_wide_ball", type logical}, {"is_no_ball", type logical}, {"is_leg_bye", type logical}, {"is_bye", type logical}, {"is_penalty", type logical}, {"wide_ball_runs", Int64.Type}, {"no_ball_runs", Int64.Type}, {"leg_bye_runs", Int64.Type}, {"bye_runs", Int64.Type}, {"penalty_runs", Int64.Type}, {"wicket_kind", type text}, {"is_super_over", type logical}, {"innings", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

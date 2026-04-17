@@ -1,0 +1,27 @@
+relationship b1fee53d-8bb7-43ca-8974-c7415c01793a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ipl_matches_data.match_date
+	toColumn: LocalDateTable_510bc987-0ec3-48f6-80da-ef25e3dca4b3.Date
+
+relationship AutoDetected_a69802c1-ade0-4b35-9e0e-d33dd990342b
+	fromColumn: ball_by_ball_data.match_id
+	toColumn: ipl_matches_data.match_id
+
+relationship 6e661c42-fa08-08d3-d34a-444eb8d9f6ea
+	fromColumn: ipl_matches_data.player_of_match
+	toColumn: players-data-updated.player_id
+
+relationship e8153c3c-a40e-80c4-4c2e-e93f071576a2
+	fromColumn: ipl_matches_data.match_winner
+	toColumn: teams_data.team_name
+
+relationship 938b87f7-6260-3b0e-57ce-582922603cd2
+	isActive: false
+	fromColumn: ipl_matches_data.team1
+	toColumn: teams_data.team_name
+
+relationship 7ef69a59-ea85-5ff3-cd2a-c4aa67bd18f6
+	isActive: false
+	fromColumn: ipl_matches_data.team2
+	toColumn: teams_data.team_name
+

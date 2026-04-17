@@ -1,0 +1,388 @@
+\documentclass[12pt,a4paper]{article}
+
+% ── Packages ──────────────────────────────────────────────────────────────────
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{multicol}
+
+% ── Custom Colours ─────────────────────────────────────────────────────────────
+\definecolor{titleblue}{HTML}{1F2D5C}
+\definecolor{highlightyellow}{HTML}{FFD700}
+\definecolor{amberdark}{HTML}{B8860B}
+\definecolor{ambertext}{HTML}{7A5500}
+\definecolor{sectionblue}{HTML}{2E4A9A}
+\definecolor{dividerblue}{HTML}{C5CCE8}
+\definecolor{capOrange}{HTML}{E65C00}
+\definecolor{capPurple}{HTML}{8B008B}
+\definecolor{capGreen}{HTML}{5A7A00}
+\definecolor{capBlue}{HTML}{1F4E9A}
+
+% ── Section Formatting ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\fontsize{15}{18}\selectfont\bfseries\color{titleblue}}{}{}{}
+\titlespacing{\section}{0pt}{10pt}{5pt}
+\titleformat{\subsection}
+  {\fontsize{14}{17}\selectfont\bfseries\color{sectionblue}}{}{}{}
+\titlespacing{\subsection}{0pt}{7pt}{3pt}
+
+\justifying
+
+% ── Header / Footer ───────────────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{%
+  \raisebox{-0.15cm}{\includegraphics[height=0.65cm]{ipl_logo.png}}%
+  \hspace{5pt}\small\textcolor{titleblue}{\textbf{IPL Analysis 2008--2025}}}
+\fancyhead[R]{\small\textcolor{titleblue}{Business Requirements Document}}
+\fancyfoot[R]{\small\textcolor{gray}{\thepage}}
+\fancyfoot[L]{\small\textcolor{gray}{v1.0 $|$ April 2026}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{sectionblue}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\footrule}{%
+  \hbox to\headwidth{\color{dividerblue}\leaders\hrule height \footrulewidth\hfill}}
+
+% ── Custom Commands ────────────────────────────────────────────────────────────
+\newcommand{\doctitle}[1]{%
+  \begin{center}
+    {\fontsize{15}{18}\selectfont\bfseries\color{titleblue} #1}
+  \end{center}
+  \vspace{0.15em}%
+  \noindent\textcolor{dividerblue}{\rule{\linewidth}{1.2pt}}%
+  \vspace{0.3em}}
+
+\newcommand{\businessreqheader}{%
+  \par\vspace{0.25em}%
+  \noindent
+  \begin{tcolorbox}[
+    enhanced, nobeforeafter, arc=2pt, boxrule=0pt,
+    left=5pt, right=5pt, top=3pt, bottom=3pt, hbox,
+    colback=highlightyellow, colframe=highlightyellow,
+    drop shadow={shadow xshift=1.5pt,shadow yshift=-1.5pt,opacity=0.55,fill=amberdark},
+    borderline south={1.5pt}{0pt}{amberdark},
+    borderline east={1.5pt}{0pt}{amberdark}]
+    {\fontsize{13}{16}\selectfont\bfseries\color{ambertext}\underline{BUSINESS REQUIREMENTS}}
+  \end{tcolorbox}%
+  \par\vspace{0.3em}}
+
+\newcommand{\subsectionlabel}[1]{%
+  \par\vspace{0.2em}%
+  \noindent\colorbox{sectionblue}{%
+    \textcolor{highlightyellow}{\bfseries\,#1\,}}%
+  \par\vspace{0.3em}}
+
+\newcommand{\secdivider}{%
+  \par\vspace{0.4em}%
+  \noindent\textcolor{dividerblue}{\rule{\linewidth}{0.5pt}}%
+  \par\vspace{0.4em}}
+
+% ═══════════════════════════════════════════════════════════════════════════════
+\begin{document}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+%% ── COVER PAGE ────────────────────────────────────────────────────────────────
+\thispagestyle{empty}
+\begin{center}
+  \vspace*{1.5cm}
+  \includegraphics[width=5cm]{ipl_logo.png}
+  \vspace{0.8cm}
+
+  \noindent\textcolor{sectionblue}{\rule{0.6\linewidth}{1.5pt}}
+  \vspace{0.7cm}
+
+  {\fontsize{26}{32}\selectfont\bfseries\color{titleblue} IPL Analysis\\[0.25em] 2008 -- 2025}
+  \vspace{0.4cm}
+
+  {\fontsize{15}{18}\selectfont\bfseries\color{sectionblue} Business Requirements Document}
+  \vspace{0.2cm}
+
+  {\normalsize\color{gray} Power BI Capstone Project}
+  \vspace{1.8cm}
+
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabular}{rl}
+    \textbf{Prepared by:} & Harsh Raj \\
+    \textbf{Roll Number:} & 2305130 \\
+    \textbf{Branch:}      & CSE \\
+    \textbf{Program:}     & Power BI \\
+    \textbf{Institution:} & KIIT University \\
+    \textbf{Date:}        & April 2026 \\
+    \textbf{Version:}     & 1.0 -- Final Submission \\
+  \end{tabular}
+
+  \vfill
+  \noindent\textcolor{dividerblue}{\rule{\linewidth}{0.8pt}}\\[4pt]
+  {\small\color{gray} Submitted in partial fulfillment of course requirements}
+\end{center}
+\newpage
+
+%% ── PAGE 1: Problem Statement + Solution ─────────────────────────────────────
+\doctitle{IPL ANALYSIS 2008 -- 2025}
+
+\section{1.\ Problem Statement}
+
+The Indian Premier League (IPL) generates vast amounts of match data across every
+season since its inception in 2008. This data is fragmented and difficult to consume
+in raw form. Team analysts, sports journalists, and cricket enthusiasts lack a
+centralized, interactive tool to quickly explore season-wise performance, individual
+player statistics, and team standings.
+
+This project addresses the need for a structured, visually rich \textbf{Power BI
+dashboard} that consolidates IPL data from 2008 to 2025 --- enabling users to
+instantly view KPIs, player cap statistics, and team standings for any selected
+season through dynamic slicers and filters.
+
+\secdivider
+
+\section{2.\ Solution \& Features}
+
+\subsection{2.1\ Interactive Dashboard}
+An end-to-end Power BI dashboard built on IPL match and player datasets, allowing
+season-level drill-down through a slicer/filter control that updates all visuals
+simultaneously.
+
+\subsection{2.2\ Primary KPIs}
+\begin{itemize}[label=\textcolor{sectionblue}{$\checkmark$}, leftmargin=2.2em, itemsep=3pt, topsep=3pt]
+  \item \textbf{Winner Team} --- dynamically displayed with team logo
+  \item \textbf{Runner-Up Team} --- dynamically displayed with team logo
+\end{itemize}
+
+\subsection{2.3\ Secondary KPIs}
+\begin{multicols}{2}
+\begin{itemize}[label=\textcolor{sectionblue}{$\checkmark$}, leftmargin=2em, itemsep=3pt, topsep=2pt]
+  \item Total Sixes
+  \item Total Fours
+  \item Total Matches Played
+  \item Total Teams Participated
+  \item Total Centuries
+  \item Total Half-Centuries
+  \item Total Venues Used
+\end{itemize}
+\end{multicols}
+
+\subsection{2.4\ Season Stats}
+Dynamic player cards for Orange Cap (top run-scorer), Purple Cap (top wicket-taker),
+Top Fours hitter, and Top Sixes hitter --- each showing player name, team, stat count,
+and a dynamically rendered player image via URL column.
+
+\subsection{2.5\ Points Table}
+A season-filtered table displaying each team's Logo, Matches Played, Won, Lost,
+No Result, Tie, and Total Points --- calculated as
+\textit{(Wins $\times$ 2) + (Ties $\times$ 1) + (No Results $\times$ 1)}.
+
+%% ── PAGE 2: Business Requirements ────────────────────────────────────────────
+\newpage
+\doctitle{IPL ANALYSIS 2008 -- 2025}
+
+\businessreqheader
+\subsectionlabel{Primary KPI's}
+
+The objective of this project is to create an \textbf{interactive Power BI dashboard}
+providing insights into the \textbf{performance of teams across IPL seasons from 2008
+to 2025}. A key business requirement is to enable users to \textbf{select any season}
+using a slicer/filter and instantly view:
+
+\begin{itemize}[leftmargin=2.5em, itemsep=6pt, topsep=5pt]
+  \item[\textcolor{highlightyellow}{\LARGE$\star$}]
+    The \textbf{Winner Team} of the selected season along with its
+    \textbf{dynamically displayed team logo}
+  \item[\textcolor{highlightyellow}{\large\textbullet}]
+    The \textbf{Runner-Up Team} of the selected season along with its
+    \textbf{dynamically displayed team logo}
+\end{itemize}
+
+\secdivider
+\businessreqheader
+\subsectionlabel{Secondary KPI's}
+
+A key business requirement is to enable users to \textbf{select any season} using
+a slicer/filter and instantly view:
+
+\begin{multicols}{2}
+\begin{itemize}[label=\textcolor{sectionblue}{$\checkmark$}, leftmargin=2em,
+  itemsep=5pt, topsep=4pt]
+  \item \textbf{Total Sixes}
+  \item \textbf{Total Fours}
+  \item \textbf{Total Matches Played}
+  \item \textbf{Total Teams Participated}
+  \item \textbf{Total Centuries}
+  \item \textbf{Total Half-Centuries}
+  \item \textbf{Total Venues Used}
+\end{itemize}
+\end{multicols}
+
+\secdivider
+\businessreqheader
+\subsectionlabel{Season Stat's}
+
+A key business requirement is to enable users to \textbf{select any season} using
+a slicer/filter and instantly view:
+
+\vspace{0.5em}
+
+\begin{minipage}[t]{0.48\linewidth}
+  \noindent\colorbox{capOrange}{%
+    \hspace{3pt}\textcolor{highlightyellow}{\bfseries Orange Cap Stats}\hspace{3pt}}%
+  \par\vspace{3pt}%
+  \hspace{8pt}\textbf{Orange Cap Holder Name}\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Total Runs Scored} in the season\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Team Name} the player represented\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Player Image} (dynamically rendered)
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.48\linewidth}
+  \noindent\colorbox{capPurple}{%
+    \hspace{3pt}\textcolor{highlightyellow}{\bfseries Purple Cap Stats}\hspace{3pt}}%
+  \par\vspace{3pt}%
+  \hspace{8pt}\textbf{Purple Cap Holder Name}\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Total Wickets} in the season\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Team Name} the player represented\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Player Image} (dynamically rendered)
+\end{minipage}
+
+\vspace{0.9em}
+
+\begin{minipage}[t]{0.48\linewidth}
+  \noindent\colorbox{capGreen}{%
+    \hspace{3pt}\textcolor{highlightyellow}{\bfseries Total Fours in Season}\hspace{3pt}}%
+  \par\vspace{3pt}%
+  \hspace{8pt}\textbf{Player Name}\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Total Fours} in the season\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Team Name} the player represented\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Player Image} (dynamically rendered)
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.48\linewidth}
+  \noindent\colorbox{capBlue}{%
+    \hspace{3pt}\textcolor{highlightyellow}{\bfseries Total Sixes in Season}\hspace{3pt}}%
+  \par\vspace{3pt}%
+  \hspace{8pt}\textbf{Player Name}\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Total Six's} in the season\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Team Name} the player represented\par\vspace{1pt}%
+  \hspace{8pt}\textbf{Player Image} (dynamically rendered)
+\end{minipage}
+
+\secdivider
+\businessreqheader
+\subsectionlabel{Points Table}
+
+When a season is selected, display a \textbf{Points Table} with the following
+dynamic fields for each team:
+
+\vspace{0.4em}
+\noindent\colorbox{red!85!black}{%
+  \parbox{\linewidth}{%
+    \vspace{5pt}%
+    \resizebox{\linewidth}{!}{%
+      \textcolor{white}{\bfseries
+        \textbar\ Logo\ \textbar\ Team Name\ \textbar\ Matches Played\ \textbar\
+        Won\ \textbar\ Lost\ \textbar\ No Result\ \textbar\ Tie\ \textbar\
+        Total Points\ \textbar}}%
+    \vspace{5pt}}}
+\vspace{0.5em}
+
+\begin{itemize}[label=$\triangleright$, leftmargin=2.5em, itemsep=5pt, topsep=3pt]
+  \item \textbf{Logo}: Dynamic team logo
+  \item \textbf{Team Name}: Official name of the IPL team
+  \item \textbf{Matches Played}: Total matches played in the selected season
+  \item \textbf{Won / Lost}: Number of matches won or lost
+  \item \textbf{No Result}: Matches with no result (e.g., rain-affected)
+  \item \textbf{Tie}: Matches that ended in a tie
+  \item \textbf{Total Points}:
+    \textit{(Wins $\times$ 2) + (Ties $\times$ 1) + (No Results $\times$ 1)}
+\end{itemize}
+
+%% ── PAGE 3: Tech Stack + Unique Points + Future Improvements ─────────────────
+\newpage
+\doctitle{IPL ANALYSIS 2008 -- 2025}
+
+\section{3.\ Tech Stack}
+
+\begin{itemize}[label=\textcolor{sectionblue}{$\blacktriangleright$},
+  leftmargin=2.2em, itemsep=5pt, topsep=3pt]
+  \item \textbf{Microsoft Power BI Desktop} --- Primary dashboard development tool
+  \item \textbf{Power Query (M Language)} --- Data ingestion, cleaning, and
+        transformation
+  \item \textbf{DAX (Data Analysis Expressions)} --- KPI calculations, dynamic
+        measures, and conditional logic
+  \item \textbf{Microsoft Excel / CSV} --- Source data format for IPL datasets
+  \item \textbf{URL-based Image Rendering} --- Player and team images loaded
+        dynamically via image URL columns in Power BI
+\end{itemize}
+
+\secdivider
+
+\section{4.\ Unique Points}
+
+\begin{itemize}[label=\textcolor{sectionblue}{$\checkmark$}, leftmargin=2.2em,
+  itemsep=5pt, topsep=3pt]
+  \item \textbf{Dynamic Season Slicer} --- A single slicer updates every visual,
+        KPI, table, and player card simultaneously
+  \item \textbf{Live Image Rendering} --- Player and team logos render from URLs
+        using Power BI's image URL data category; no static images embedded
+  \item \textbf{Complete 17-year Coverage} --- All IPL seasons 2008--2025,
+        including franchise changes and rebranding
+  \item \textbf{Orange \& Purple Cap via DAX RANKX} --- Automated identification
+        of season top run-scorer and top wicket-taker
+  \item \textbf{Correct IPL Points Formula} --- Includes tie and no-result points,
+        not just win-based counting
+\end{itemize}
+
+\secdivider
+
+\section{5.\ Future Improvements}
+
+\begin{itemize}[label=\textcolor{sectionblue}{$\triangleright$}, leftmargin=2.2em,
+  itemsep=5pt, topsep=3pt]
+  \item \textbf{Player Career Statistics} --- Aggregated stats across all seasons
+        for any selected player
+  \item \textbf{Head-to-Head Team Comparison} --- Side-by-side win/loss analysis
+        between any two franchises
+  \item \textbf{Venue Analytics} --- Ground-wise toss advantage, average scores,
+        and match outcomes per stadium
+  \item \textbf{Predictive Insights} --- ML-based win probability estimates using
+        Python visuals inside Power BI
+  \item \textbf{Real-Time Refresh} --- Connect to live cricket data APIs for
+        auto-updating dashboards during ongoing IPL seasons
+\end{itemize}
+
+%% ── PAGE 4: Dashboard Screenshots (no border, both on one page) ──────────────
+\newpage
+\doctitle{IPL ANALYSIS 2008 -- 2025}
+
+\section{6.\ Dashboard Screenshots}
+
+The following screenshots showcase the final interactive Power BI dashboard,
+demonstrating the season slicer, dynamic KPI cards, player cap statistics,
+and the Points Table rendered for a selected IPL season.
+
+\vspace{0.6em}
+
+\begin{center}
+  \includegraphics[width=\linewidth, keepaspectratio]{screenshot_1.png}
+\end{center}
+{\small\textit{\textcolor{gray}{Figure 1: IPL Analysis Dashboard — Points Table \& Season 2025 Stats}}}
+
+\vspace{0.8em}
+
+\begin{center}
+  \includegraphics[width=\linewidth, keepaspectratio]{screenshot_2.png}
+\end{center}
+{\small\textit{\textcolor{gray}{Figure 2: IPL Analysis Dashboard --- Points Table \& Season 2024 Stats}}}
+
+\end{document}

@@ -1,0 +1,80 @@
+table players-data-updated
+	lineageTag: 590cfa06-a1cb-4b36-9bca-cd0a0a3dfe84
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: af6d4f6a-249a-43fe-9606-9373446d4c15
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_name
+		dataType: string
+		lineageTag: 9e3179d3-2d15-44be-8267-994bb4607657
+		summarizeBy: none
+		sourceColumn: player_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column bat_style
+		dataType: string
+		lineageTag: 8dbb3062-3329-4fa0-a6e2-1b9cbe962d67
+		summarizeBy: none
+		sourceColumn: bat_style
+
+		annotation SummarizationSetBy = Automatic
+
+	column bowl_style
+		dataType: string
+		lineageTag: 599f7dcb-6c11-4550-8fce-404385ea7b55
+		summarizeBy: none
+		sourceColumn: bowl_style
+
+		annotation SummarizationSetBy = Automatic
+
+	column field_pos
+		dataType: string
+		lineageTag: 93a61ef0-1a44-4d22-a928-43abfc6c23c8
+		summarizeBy: none
+		sourceColumn: field_pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_full_name
+		dataType: string
+		lineageTag: d40205f9-f9b8-4cd5-bae1-ce3d917306a2
+		summarizeBy: none
+		sourceColumn: player_full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_name2
+		dataType: string
+		lineageTag: 199b3a91-0958-4df6-acbb-b91022912a13
+		summarizeBy: none
+		sourceColumn: player_name2
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_image
+		dataType: string
+		lineageTag: e3147e32-cd27-4387-849c-e702521b826c
+		summarizeBy: none
+		sourceColumn: player_image
+
+		annotation SummarizationSetBy = Automatic
+
+	partition players-data-updated = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Harsh Raj\Desktop\power bi project\Project\IPL Analysis 2008 - 2025 Data\IPL Data\players-data-updated.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", Int64.Type}, {"player_name", type text}, {"bat_style", type text}, {"bowl_style", type text}, {"field_pos", type text}, {"player_full_name", type text}, {"player_name2", type text}, {"player_image", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

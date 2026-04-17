@@ -1,0 +1,129 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU02",
+      "reportVersionAtImport": {
+        "visual": "2.6.0",
+        "report": "3.1.0",
+        "page": "2.3.0"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU02",
+          "path": "BaseThemes/CY26SU02.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "blue23822130115981488.png",
+          "path": "blue23822130115981488.png",
+          "type": "Image"
+        },
+        {
+          "name": "Cricbuzz_Logo6017124761164382.png",
+          "path": "Cricbuzz_Logo6017124761164382.png",
+          "type": "Image"
+        },
+        {
+          "name": "espn_icon7945703907674115.png",
+          "path": "espn_icon7945703907674115.png",
+          "type": "Image"
+        },
+        {
+          "name": "Facebook_Logo5753052273899795.png",
+          "path": "Facebook_Logo5753052273899795.png",
+          "type": "Image"
+        },
+        {
+          "name": "Instagram_icon42417843264442845.png",
+          "path": "Instagram_icon42417843264442845.png",
+          "type": "Image"
+        },
+        {
+          "name": "ipl_logo743600452893496.png",
+          "path": "ipl_logo743600452893496.png",
+          "type": "Image"
+        },
+        {
+          "name": "ipl_logo8612139153246144.png",
+          "path": "ipl_logo8612139153246144.png",
+          "type": "Image"
+        },
+        {
+          "name": "Orange_Cap3469304068718193.png",
+          "path": "Orange_Cap3469304068718193.png",
+          "type": "Image"
+        },
+        {
+          "name": "Picture16227017376832261.png",
+          "path": "Picture16227017376832261.png",
+          "type": "Image"
+        },
+        {
+          "name": "Purple_Cap3256035460871084.png",
+          "path": "Purple_Cap3256035460871084.png",
+          "type": "Image"
+        },
+        {
+          "name": "X-Logo-Round-Color9746427216983544.png",
+          "path": "X-Logo-Round-Color9746427216983544.png",
+          "type": "Image"
+        },
+        {
+          "name": "Youtube_logo4022305946495366.png",
+          "path": "Youtube_logo4022305946495366.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

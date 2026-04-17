@@ -1,0 +1,40 @@
+This dataset is compiled using publicly available IPL match data from Cricsheet.
+Cricsheet provides structured ball-by-ball cricket data in JSON format for various tournaments, including IPL.
+
+🔗 Cricsheet Official Website: https://cricsheet.org/
+
+Raw Data Link - https://cricsheet.org/matches/ 
+       JSON - https://cricsheet.org/downloads/ipl_json.zip
+       YAML - https://cricsheet.org/downloads/ipl.zip
+
+Clean IPL Dataset Link - https://www.kaggle.com/datasets/maratheabhishek/ipl-dataset-2008-to-2025
+
+import kagglehub
+
+# Download latest version
+path = kagglehub.dataset_download("maratheabhishek/ipl-dataset-2008-to-2025")
+
+print("Path to dataset files:", path)
+
+//////////////////////////////////////////////////////////////////////////////
+
+# Install dependencies as needed:
+# pip install kagglehub[pandas-datasets]
+import kagglehub
+from kagglehub import KaggleDatasetAdapter
+
+# Set the path to the file you'd like to load
+file_path = ""
+
+# Load the latest version
+df = kagglehub.load_dataset(
+  KaggleDatasetAdapter.PANDAS,
+  "maratheabhishek/ipl-dataset-2008-to-2025",
+  file_path,
+  # Provide any additional arguments like 
+  # sql_query or pandas_kwargs. See the 
+  # documenation for more information:
+  # https://github.com/Kaggle/kagglehub/blob/main/README.md#kaggledatasetadapterpandas
+)
+
+print("First 5 records:", df.head())

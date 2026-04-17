@@ -1,0 +1,23 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["ball_by_ball_data","ipl_matches_data","players-data-updated","teams_data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table ball_by_ball_data
+ref table ipl_matches_data
+ref table DateTableTemplate_cf0235e3-d7dd-4284-af2a-de3c824f7b39
+ref table LocalDateTable_510bc987-0ec3-48f6-80da-ef25e3dca4b3
+ref table players-data-updated
+ref table teams_data
+
+ref cultureInfo en-IN
+

@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 152,
+            "y": 11
+          },
+          "nodeIndex": "ball_by_ball_data",
+          "nodeLineageTag": "56768ed6-f15e-44ba-9e29-da4a6ddbaf2b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 404,
+            "y": 560
+          },
+          "nodeIndex": "ipl_matches_data",
+          "nodeLineageTag": "9769792e-e566-4e8c-8db1-b72dd03b710a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 664,
+            "y": 92
+          },
+          "nodeIndex": "players-data-updated",
+          "nodeLineageTag": "590cfa06-a1cb-4b36-9bca-cd0a0a3dfe84",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1016,
+            "y": 339
+          },
+          "nodeIndex": "teams_data",
+          "nodeLineageTag": "d58af0f2-3dc5-4559-b156-5b5ee0453823",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

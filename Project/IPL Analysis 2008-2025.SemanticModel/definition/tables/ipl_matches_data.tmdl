@@ -1,0 +1,1247 @@
+table ipl_matches_data
+	lineageTag: 9769792e-e566-4e8c-8db1-b72dd03b710a
+
+	measure 'Season Winner' =
+			
+			VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR FinalMatchDate =
+			    CALCULATE(
+			        MAX(ipl_matches_data[match_date]),
+			        ipl_matches_data[season] = SelectedSeason
+			    )
+			
+			VAR FinalMatchWinner =
+			    CALCULATE(
+			        MAX(ipl_matches_data[match_winner]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_date] = FinalMatchDate
+			    )
+			
+			RETURN
+			    FinalMatchWinner
+		lineageTag: 6b51b2a4-ffbf-49e8-b7ad-ac9a89f3b0a5
+
+	measure 'Season winner Logo' =
+			
+			
+			VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR FinalMatchDate = CALCULATE(
+			    MAX(ipl_matches_data[match_date]),
+			    ipl_matches_data[season] = SelectedSeason
+			)
+			
+			VAR FinalMatchWinner = CALCULATE(
+			    MAX(ipl_matches_data[match_winner]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			RETURN
+			LOOKUPVALUE(
+			    teams_data[image_url],
+			    teams_data[team_name], FinalMatchWinner
+			)
+		lineageTag: 966f79f9-9b38-466c-9984-cf434c2378be
+		dataCategory: ImageUrl
+
+	measure 'Runner Up' =
+			
+			
+			VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR FinalMatchDate = CALCULATE(
+			    MAX(ipl_matches_data[match_date]),
+			    ipl_matches_data[season] = SelectedSeason
+			)
+			
+			VAR FinalMatchWinner = CALCULATE(
+			    MAX(ipl_matches_data[match_winner]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			VAR Team1 = CALCULATE(
+			    MAX(ipl_matches_data[team1]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			VAR Team2 = CALCULATE(
+			    MAX(ipl_matches_data[team2]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			RETURN
+			IF(FinalMatchWinner = Team1, Team2, Team1)
+		lineageTag: d45c0308-b713-4441-9e65-3ab37191e77b
+
+	measure 'Runner UP Team Logo' =
+			
+			
+			VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR FinalMatchDate = CALCULATE(
+			    MAX(ipl_matches_data[match_date]),
+			    ipl_matches_data[season] = SelectedSeason
+			)
+			
+			VAR FinalMatchWinner = CALCULATE(
+			    MAX(ipl_matches_data[match_winner]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			VAR Team1 = CALCULATE(
+			    MAX(ipl_matches_data[team1]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			VAR Team2 = CALCULATE(
+			    MAX(ipl_matches_data[team2]),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_date] = FinalMatchDate
+			)
+			
+			VAR RunnerUp = IF(FinalMatchWinner = Team1, Team2, Team1)
+			
+			RETURN
+			LOOKUPVALUE(
+			    teams_data[image_url],
+			    teams_data[team_name], RunnerUp
+			)
+		lineageTag: 5a8659c3-32a0-4afa-8b57-e9cac381535d
+		dataCategory: ImageUrl
+
+	measure 'Total 6''s' =
+			
+			CALCULATE(
+			    COUNTROWS(ball_by_ball_data),
+			    ball_by_ball_data[batter_runs] = 6,
+			    KEEPFILTERS(VALUES(ipl_matches_data[season]))
+			)
+		formatString: 0
+		lineageTag: a91f9c12-9c56-44ee-aac4-3a673726737a
+
+	measure 'Total 4''s' =
+			
+			CALCULATE(
+			    COUNTROWS(ball_by_ball_data),
+			    ball_by_ball_data[batter_runs] = 4,
+			    KEEPFILTERS(VALUES(ipl_matches_data[season]))
+			)
+		formatString: 0
+		lineageTag: 1d53ebf0-599e-4714-a415-d1ec52745ad6
+
+	measure 'Total Matches' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(ipl_matches_data[match_id])
+			)
+		formatString: 0
+		lineageTag: 8ca20bed-b6ce-480f-976b-2b8bac8bed61
+
+	measure 'Total Teams' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(ipl_matches_data[team1])
+			)
+		formatString: 0
+		lineageTag: 97a33880-4016-43cd-9672-b4a3ac75b57f
+
+	measure Centuries =
+			
+			
+			VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonData =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason
+			    )
+			
+			VAR BattetRuns =
+			    SUMMARIZE(
+			        SeasonData,
+			        ball_by_ball_data[match_id],
+			        ball_by_ball_data[batter],
+			        "TotalRuns", SUM(ball_by_ball_data[batter_runs])
+			    )
+			
+			VAR CenturyCount =
+			    FILTER(BattetRuns, [TotalRuns] >= 100)
+			
+			RETURN
+			COUNTROWS(CenturyCount)
+		formatString: 0
+		lineageTag: 5dda1401-fdd1-4569-84b5-fefd8e47b72b
+
+	measure 'Half Centuries' =
+			
+			
+			VAR SelectedSeason = SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonData =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason
+			    )
+			
+			VAR BattetRuns =
+			    SUMMARIZE(
+			        SeasonData,
+			        ball_by_ball_data[match_id],
+			        ball_by_ball_data[batter],
+			        "TotalRuns", SUM(ball_by_ball_data[batter_runs])
+			    )
+			
+			VAR CenturyCount =
+			    FILTER(BattetRuns, [TotalRuns] >= 50 && [TotalRuns] < 100)
+			
+			RETURN
+			COUNTROWS(CenturyCount)
+		formatString: 0
+		lineageTag: 17cf1170-b0c7-4d09-9038-9348951fb1d5
+
+	measure 'Total Venues' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(ipl_matches_data[venue])
+			)
+		formatString: 0
+		lineageTag: a067741d-811e-4adc-b39e-7cfb7219909e
+
+	measure 'Orange Cap Holder' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonDataOnly =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason
+			    )
+			
+			VAR RunSummary =
+			    SUMMARIZE(
+			        SeasonDataOnly,
+			        ball_by_ball_data[batter],
+			        "Total Runs", SUM(ball_by_ball_data[batter_runs])
+			    )
+			
+			VAR MaxRuns =
+			    MAXX(RunSummary, [Total Runs])
+			
+			RETURN
+			CONCATENATEX(
+			    FILTER(RunSummary, [Total Runs] = MaxRuns),
+			    ball_by_ball_data[batter],
+			    ", "
+			)
+		lineageTag: f691b971-ab3e-4ab8-8e5d-1186889525f6
+
+	measure 'Orange Cap Runs' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonDataOnly =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason
+			    )
+			
+			VAR RunSummary =
+			    SUMMARIZE(
+			        SeasonDataOnly,
+			        ball_by_ball_data[batter],
+			        "Total Runs", SUM(ball_by_ball_data[batter_runs])
+			    )
+			
+			VAR MaxRuns =
+			    MAXX(RunSummary, [Total Runs])
+			
+			RETURN
+			MaxRuns
+		formatString: 0
+		lineageTag: 98cf458b-5c4f-4738-90cd-c8aae0307630
+
+	measure 'Orange Cap Team Name' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonDataOnly =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason
+			    )
+			
+			VAR RunSummary =
+			    SUMMARIZE(
+			        SeasonDataOnly,
+			        ball_by_ball_data[batter],
+			        "Total Runs", SUM(ball_by_ball_data[batter_runs])
+			    )
+			
+			VAR MaxRuns =
+			    MAXX(RunSummary, [Total Runs])
+			
+			VAR TopScorers =
+			    FILTER(RunSummary, [Total Runs] = MaxRuns)
+			
+			VAR TopScorerBatters =
+			    SELECTCOLUMNS(
+			        TopScorers,
+			        "Batter", ball_by_ball_data[batter]
+			    )
+			
+			VAR TopTeams =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[team_batting]),
+			        SeasonDataOnly,
+			        TREATAS(TopScorerBatters, ball_by_ball_data[batter])
+			    )
+			
+			RETURN
+			CONCATENATEX(
+			    TopTeams,
+			    ball_by_ball_data[team_batting],
+			    ", "
+			)
+		lineageTag: ae822cdf-f7d2-476a-821e-5e25c73f723f
+
+	measure 'Orange Cap Image' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonDataOnly =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason
+			    )
+			
+			VAR RunSummary =
+			    SUMMARIZE(
+			        SeasonDataOnly,
+			        ball_by_ball_data[batter],
+			        "Total Runs", SUM(ball_by_ball_data[batter_runs])
+			    )
+			
+			VAR MaxRuns =
+			    MAXX(RunSummary, [Total Runs])
+			
+			VAR TopScorer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(RunSummary, [Total Runs] = MaxRuns)
+			    )
+			
+			VAR PlayerName =
+			    MAXX(TopScorer, ball_by_ball_data[batter])
+			
+			RETURN
+			LOOKUPVALUE(
+			    'players-data-updated'[player_image],
+			    'players-data-updated'[player_name], PlayerName
+			)
+		lineageTag: b3ccaa18-d595-49fa-8849-655e10b4335c
+		dataCategory: ImageUrl
+
+	measure PurpleCapHolder =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonWickets =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[is_wicket] = TRUE() &&
+			        NOT ball_by_ball_data[wicket_kind] IN {
+			            "run out",
+			            "retired hurt",
+			            "obstructing the field",
+			            "retired out"
+			        }
+			    )
+			
+			VAR WicketSummary =
+			    SUMMARIZE(
+			        SeasonWickets,
+			        ball_by_ball_data[bowler],
+			        "WicketCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonWickets,
+			                    ball_by_ball_data[bowler] = EARLIER(ball_by_ball_data[bowler])
+			                )
+			            )
+			    )
+			
+			VAR MaxWickets =
+			    MAXX(WicketSummary, [WicketCount])
+			
+			VAR TopBowler =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[bowler]),
+			        FILTER(WicketSummary, [WicketCount] = MaxWickets)
+			    )
+			
+			RETURN
+			MAXX(TopBowler, ball_by_ball_data[bowler])
+		lineageTag: e2bd09fb-9202-4694-b08c-7bc14dcea749
+
+	measure PurpleCapWicketCount =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonWickets =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[is_wicket] = TRUE() &&
+			        NOT ball_by_ball_data[wicket_kind] IN {
+			            "run out",
+			            "retired hurt",
+			            "retired out",
+			            "obstructing the field"
+			        }
+			    )
+			
+			VAR WicketSummary =
+			    SUMMARIZE(
+			        SeasonWickets,
+			        ball_by_ball_data[bowler],
+			        "WicketCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonWickets,
+			                    ball_by_ball_data[bowler] =
+			                        EARLIER(ball_by_ball_data[bowler])
+			                )
+			            )
+			    )
+			
+			VAR MaxWickets =
+			    MAXX(WicketSummary, [WicketCount])
+			
+			RETURN
+			MaxWickets
+		formatString: 0
+		lineageTag: 7456bb68-703b-45f6-95ef-01033740570b
+
+	measure PurpleCapTeam =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonWickets =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[is_wicket] = TRUE() &&
+			        NOT ball_by_ball_data[wicket_kind] IN {
+			            "run out",
+			            "retired hurt",
+			            "retired out",
+			            "obstructing the field"
+			        }
+			    )
+			
+			VAR WicketSummary =
+			    ADDCOLUMNS(
+			        SUMMARIZE(
+			            SeasonWickets,
+			            ball_by_ball_data[bowler],
+			            ball_by_ball_data[team_bowling]
+			        ),
+			        "WicketCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonWickets,
+			                    ball_by_ball_data[bowler] =
+			                        EARLIER(ball_by_ball_data[bowler])
+			                )
+			            )
+			    )
+			
+			VAR MaxWickets =
+			    MAXX(WicketSummary, [WicketCount])
+			
+			RETURN
+			MAXX(
+			    FILTER(WicketSummary, [WicketCount] = MaxWickets),
+			    ball_by_ball_data[team_bowling]
+			)
+		lineageTag: 98376896-ff15-4acc-a1a8-b77d22e794e1
+
+	measure PurpleCapImage =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonWickets =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[is_wicket] = TRUE() &&
+			        NOT ball_by_ball_data[wicket_kind] IN {
+			            "run out",
+			            "retired hurt",
+			            "retired out",
+			            "obstructing the field"
+			        }
+			    )
+			
+			VAR WicketSummary =
+			    SUMMARIZE(
+			        SeasonWickets,
+			        ball_by_ball_data[bowler],
+			        "WicketCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonWickets,
+			                    ball_by_ball_data[bowler] =
+			                        EARLIER(ball_by_ball_data[bowler])
+			                )
+			            )
+			    )
+			
+			VAR MaxWickets =
+			    MAXX(WicketSummary, [WicketCount])
+			
+			VAR TopBowler =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[bowler]),
+			        FILTER(WicketSummary, [WicketCount] = MaxWickets)
+			    )
+			
+			RETURN
+			LOOKUPVALUE(
+			    'players-data-updated'[player_image],
+			    'players-data-updated'[player_name],
+			    MAXX(TopBowler, ball_by_ball_data[bowler])
+			)
+		lineageTag: 6c0bf0a5-6d58-4cde-82c6-fe485cb5bd99
+
+	measure 'Top Fours Player Name' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonFours =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 4
+			    )
+			
+			VAR FourSummary =
+			    SUMMARIZE(
+			        SeasonFours,
+			        ball_by_ball_data[batter],
+			        "FoursCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonFours,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxFours =
+			    MAXX(FourSummary, [FoursCount])
+			
+			VAR TopFoursPlayer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(FourSummary, [FoursCount] = MaxFours)
+			    )
+			
+			RETURN
+			MAXX(TopFoursPlayer, ball_by_ball_data[batter])
+		lineageTag: 1de1cb0c-fefb-4d48-861c-420a79246a16
+
+	measure 'Top Fours Count' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonFours =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 4
+			    )
+			
+			VAR FourSummary =
+			    SUMMARIZE(
+			        SeasonFours,
+			        ball_by_ball_data[batter],
+			        "FoursCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonFours,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxFours =
+			    MAXX(FourSummary, [FoursCount])
+			
+			RETURN
+			MaxFours
+		formatString: 0
+		lineageTag: 6e60e9c5-5a69-468b-ab54-b0bca41871b9
+
+	measure 'Top Fours Player Team Name' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonFours =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 4
+			    )
+			
+			VAR FourSummary =
+			    SUMMARIZE(
+			        SeasonFours,
+			        ball_by_ball_data[batter],
+			        "FoursCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonFours,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxFours =
+			    MAXX(FourSummary, [FoursCount])
+			
+			VAR TopFoursPlayer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(FourSummary, [FoursCount] = MaxFours)
+			    )
+			
+			VAR BatterTeam =
+			    CALCULATE(
+			        MAX(ball_by_ball_data[team_batting]),
+			        FILTER(
+			            SeasonFours,
+			            ball_by_ball_data[batter] =
+			                MAXX(TopFoursPlayer, ball_by_ball_data[batter])
+			        )
+			    )
+			
+			RETURN
+			BatterTeam
+		lineageTag: 16f0ce75-aea8-4858-898b-d45749673d8c
+
+	measure 'Top Fours Player Image' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonFours =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 4
+			    )
+			
+			VAR FourSummary =
+			    SUMMARIZE(
+			        SeasonFours,
+			        ball_by_ball_data[batter],
+			        "FoursCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonFours,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxFours =
+			    MAXX(FourSummary, [FoursCount])
+			
+			VAR TopFoursPlayer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(FourSummary, [FoursCount] = MaxFours)
+			    )
+			
+			VAR PlayerName =
+			    MAXX(TopFoursPlayer, ball_by_ball_data[batter])
+			
+			RETURN
+			LOOKUPVALUE(
+			    'players-data-updated'[player_image],
+			    'players-data-updated'[player_name], PlayerName
+			)
+		lineageTag: d8f66e57-caa9-4691-854d-495523c25c9c
+
+	measure 'Top Six Count' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonSixes =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 6
+			    )
+			
+			VAR SixSummary =
+			    SUMMARIZE(
+			        SeasonSixes,
+			        ball_by_ball_data[batter],
+			        "SixCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonSixes,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxSixes =
+			    MAXX(SixSummary, [SixCount])
+			
+			RETURN
+			MaxSixes
+		formatString: 0
+		lineageTag: 9642f12c-2f50-47b8-a0dc-1111a0443584
+
+	measure 'Top Six Player Image' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonSixes =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 6
+			    )
+			
+			VAR SixSummary =
+			    SUMMARIZE(
+			        SeasonSixes,
+			        ball_by_ball_data[batter],
+			        "SixCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonSixes,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxSixes =
+			    MAXX(SixSummary, [SixCount])
+			
+			VAR TopSixPlayer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(SixSummary, [SixCount] = MaxSixes)
+			    )
+			
+			VAR PlayerName =
+			    MAXX(TopSixPlayer, ball_by_ball_data[batter])
+			
+			RETURN
+			LOOKUPVALUE(
+			    'players-data-updated'[player_image],
+			    'players-data-updated'[player_name], PlayerName
+			)
+		lineageTag: 2a646a79-10c9-4d64-9048-89e0bd8e95cc
+
+	measure 'Top Six Player Name' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonSixes =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 6
+			    )
+			
+			VAR SixSummary =
+			    SUMMARIZE(
+			        SeasonSixes,
+			        ball_by_ball_data[batter],
+			        "SixCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonSixes,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxSixes =
+			    MAXX(SixSummary, [SixCount])
+			
+			VAR TopSixPlayer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(SixSummary, [SixCount] = MaxSixes)
+			    )
+			
+			RETURN
+			MAXX(TopSixPlayer, ball_by_ball_data[batter])
+		lineageTag: a661f44b-1b1b-4058-9bf3-2d688acf4232
+
+	measure 'Top Six Player Team Name' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR SeasonSixes =
+			    FILTER(
+			        ball_by_ball_data,
+			        RELATED(ipl_matches_data[season]) = SelectedSeason &&
+			        ball_by_ball_data[batter_runs] = 6
+			    )
+			
+			VAR SixSummary =
+			    SUMMARIZE(
+			        SeasonSixes,
+			        ball_by_ball_data[batter],
+			        "SixCount",
+			            COUNTROWS(
+			                FILTER(
+			                    SeasonSixes,
+			                    ball_by_ball_data[batter] =
+			                        EARLIER(ball_by_ball_data[batter])
+			                )
+			            )
+			    )
+			
+			VAR MaxSixes =
+			    MAXX(SixSummary, [SixCount])
+			
+			VAR TopSixPlayer =
+			    CALCULATETABLE(
+			        VALUES(ball_by_ball_data[batter]),
+			        FILTER(SixSummary, [SixCount] = MaxSixes)
+			    )
+			
+			VAR BatterTeam =
+			    CALCULATE(
+			        MAX(ball_by_ball_data[team_batting]),
+			        FILTER(
+			            SeasonSixes,
+			            ball_by_ball_data[batter] =
+			                MAXX(TopSixPlayer, ball_by_ball_data[batter])
+			        )
+			    )
+			
+			RETURN
+			BatterTeam
+		lineageTag: aeb4a23f-cf28-43be-b056-41a0494ec1f6
+
+	measure 'Matches Played' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR Team1Matches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team1], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20"
+			    )
+			
+			VAR Team2Matches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team2], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20"
+			    )
+			
+			RETURN
+			Team1Matches + Team2Matches
+		formatString: 0
+		lineageTag: b8e3d1d9-1b07-4575-ab7d-b7d046144468
+
+	measure 'Matches Won' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR CurrentTeam =
+			    SELECTEDVALUE(teams_data[team_name])
+			
+			RETURN
+			CALCULATE(
+			    COUNTROWS(ipl_matches_data),
+			    ipl_matches_data[season] = SelectedSeason,
+			    ipl_matches_data[match_winner] = CurrentTeam,
+			    ipl_matches_data[match_type] = "T20"
+			)
+		formatString: 0
+		lineageTag: 5fab4d35-802e-488a-a539-a528a71cff97
+
+	measure 'Matches Lost' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR Team1LostMatches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team1], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20",
+			        NOT ISBLANK(ipl_matches_data[match_winner]),
+			        ipl_matches_data[match_winner] <> ipl_matches_data[team1]
+			    )
+			
+			VAR Team2LostMatches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team2], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20",
+			        NOT ISBLANK(ipl_matches_data[match_winner]),
+			        ipl_matches_data[match_winner] <> ipl_matches_data[team2]
+			    )
+			
+			RETURN
+			Team1LostMatches + Team2LostMatches
+		formatString: 0
+		lineageTag: d6fdff92-6759-4032-bd6c-03a2398153a3
+
+	measure 'No Result Played' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR Team1Matches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team1], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20",
+			        ipl_matches_data[result] = "no result"
+			    )
+			
+			VAR Team2Matches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team2], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20",
+			        ipl_matches_data[result] = "no result"
+			    )
+			
+			RETURN
+			Team1Matches + Team2Matches
+		formatString: 0
+		lineageTag: f91260fc-ff1f-44a6-aee4-70d411520302
+
+	measure 'Tie Played' =
+			
+			
+			VAR SelectedSeason =
+			    SELECTEDVALUE(ipl_matches_data[season])
+			
+			VAR Team1Matches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team1], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20",
+			        ipl_matches_data[result] = "tie"
+			    )
+			
+			VAR Team2Matches =
+			    CALCULATE(
+			        COUNTROWS(ipl_matches_data),
+			        USERELATIONSHIP(ipl_matches_data[team2], teams_data[team_name]),
+			        ipl_matches_data[season] = SelectedSeason,
+			        ipl_matches_data[match_type] = "T20",
+			        ipl_matches_data[result] = "tie"
+			    )
+			
+			RETURN
+			Team1Matches + Team2Matches
+		formatString: 0
+		lineageTag: 8fb3f018-70bc-445e-9679-23b1fffa01f4
+
+	measure 'Total Points' =
+			
+			
+			VAR Win = [Matches Won]
+			VAR NR = [No Result Played]
+			
+			RETURN
+			(Win * 2) + NR
+		formatString: 0
+		lineageTag: 87f55cbf-3901-4c89-92b8-382e0178fdf7
+
+	measure 'IPL Season' = SELECTEDVALUE(ipl_matches_data[season])
+		lineageTag: de1bae1d-f6e7-4442-a0d5-dd9a68a454f7
+
+	column match_id
+		dataType: int64
+		formatString: 0
+		lineageTag: fe5724e0-2636-4b73-ab8f-dbb99bfafe89
+		summarizeBy: none
+		sourceColumn: match_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column season_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f821e2f-2479-493c-98a6-147edde29ec6
+		summarizeBy: sum
+		sourceColumn: season_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column balls_per_over
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cdff965-6d22-4dff-9e62-b1ec0fd9639a
+		summarizeBy: sum
+		sourceColumn: balls_per_over
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 7f007308-017b-4ec8-9b2e-dcb17da24751
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c82626e-a37f-4330-a164-c79dd6c3a258
+		summarizeBy: none
+		sourceColumn: match_date
+
+		variation Variation
+			isDefault
+			relationship: b1fee53d-8bb7-43ca-8974-c7415c01793a
+			defaultHierarchy: LocalDateTable_510bc987-0ec3-48f6-80da-ef25e3dca4b3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column event_name
+		dataType: string
+		lineageTag: d684d29e-94fe-4838-b398-f77170bb2d6c
+		summarizeBy: none
+		sourceColumn: event_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_number
+		dataType: string
+		lineageTag: e465a7d4-0c8e-4abf-b4cb-5e39daed7365
+		summarizeBy: none
+		sourceColumn: match_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 13fa4abb-c3b2-487e-8d6b-294e3d83d240
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_type
+		dataType: string
+		lineageTag: 5ca670b0-8930-4f07-8508-7c253e3364e0
+		summarizeBy: none
+		sourceColumn: match_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column format
+		dataType: string
+		lineageTag: f4210b27-20b2-4f5c-bcd1-ea60acbc2923
+		summarizeBy: none
+		sourceColumn: format
+
+		annotation SummarizationSetBy = Automatic
+
+	column overs
+		dataType: int64
+		formatString: 0
+		lineageTag: f8920240-15be-4561-aab3-2eb2f4e5063a
+		summarizeBy: sum
+		sourceColumn: overs
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: string
+		lineageTag: a84d559f-b9cf-45ad-a341-db84dbfb262f
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column team_type
+		dataType: string
+		lineageTag: 8ffd31f1-0ca7-4481-9492-7592b3137c38
+		summarizeBy: none
+		sourceColumn: team_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column venue
+		dataType: string
+		lineageTag: e984df06-1a00-4c08-ade1-bc717e1fbd93
+		summarizeBy: none
+		sourceColumn: venue
+
+		annotation SummarizationSetBy = Automatic
+
+	column toss_winner
+		dataType: string
+		lineageTag: 2c178536-153b-4332-b7c4-c15abf383ed7
+		summarizeBy: none
+		sourceColumn: toss_winner
+
+		annotation SummarizationSetBy = Automatic
+
+	column team1
+		dataType: string
+		lineageTag: 0da1850d-8729-4203-a571-a335c7393e48
+		summarizeBy: none
+		sourceColumn: team1
+
+		annotation SummarizationSetBy = Automatic
+
+	column team2
+		dataType: string
+		lineageTag: 23fe4ddc-4614-45a9-8ac7-cd1391df0d07
+		summarizeBy: none
+		sourceColumn: team2
+
+		annotation SummarizationSetBy = Automatic
+
+	column toss_decision
+		dataType: string
+		lineageTag: 05812f46-86a6-429b-894c-988086044d48
+		summarizeBy: none
+		sourceColumn: toss_decision
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_winner
+		dataType: string
+		lineageTag: 731b9f2b-c22b-42cf-ae17-14549dca2caa
+		summarizeBy: none
+		sourceColumn: match_winner
+
+		annotation SummarizationSetBy = Automatic
+
+	column win_by_runs
+		dataType: string
+		lineageTag: 4f45099a-5129-4efb-b194-697c091fc74d
+		summarizeBy: none
+		sourceColumn: win_by_runs
+
+		annotation SummarizationSetBy = Automatic
+
+	column win_by_wickets
+		dataType: string
+		lineageTag: ff118f9c-a05f-4d00-b1b4-9df2e73c91cb
+		summarizeBy: none
+		sourceColumn: win_by_wickets
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_of_match
+		dataType: string
+		lineageTag: a360dcbe-304a-4b4f-b551-5bcbbc64a7c0
+		summarizeBy: none
+		sourceColumn: player_of_match
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: a501ca2d-d444-453b-a39e-03184f61b52c
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage
+		dataType: string
+		lineageTag: 390be93f-719d-4854-b8a9-d5b549958b20
+		summarizeBy: none
+		sourceColumn: stage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ipl_matches_data = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Harsh Raj\Desktop\power bi project\Project\IPL Analysis 2008 - 2025 Data\IPL Data\ipl_matches_data.csv"),[Delimiter=",", Columns=24, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"match_id", Int64.Type}, {"season_id", Int64.Type}, {"balls_per_over", Int64.Type}, {"city", type text}, {"match_date", type date}, {"event_name", type text}, {"match_number", type text}, {"gender", type text}, {"match_type", type text}, {"format", type text}, {"overs", Int64.Type}, {"season", type text}, {"team_type", type text}, {"venue", type text}, {"toss_winner", type text}, {"team1", type text}, {"team2", type text}, {"toss_decision", type text}, {"match_winner", type text}, {"win_by_runs", type text}, {"win_by_wickets", type text}, {"player_of_match", type text}, {"result", type text}, {"stage", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
